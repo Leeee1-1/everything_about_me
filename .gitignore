@@ -1,0 +1,13 @@
+# 构建产物与本地环境
+.DS_Store
+.venv/
+site/
+__pycache__/
+*.pyc
+.env
+settings.local.json
+
+# 红线：未公开数据，一律不进版本控制
+information/
+国内期货日交易数据*/
+data/raw/
