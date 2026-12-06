@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日摄入估算</title>
+<style>
+  :root{
+    --bg:#faf9f7; --card:#fff; --line:#e3e0da; --ink:#23211e; --muted:#6b6660;
+    --accent:#185FA5; --warn:#b45309; --danger:#a32d2d;
+    --gold:#b8860b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 20px 60px;background:var(--bg);color:var(--ink);
+       font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;
+       font-size:15px;line-height:1.65}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-size:20px;font-weight:600;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+        padding:20px 22px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;
+    font-size:14.5px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid #cfe0f3;border-color:var(--accent)}
+  textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;
+    font-size:14px;font-family:inherit;background:#fff;color:var(--ink);resize:vertical;line-height:1.6}
+  button{margin-top:12px;padding:9px 18px;border:1px solid var(--accent);border-radius:6px;
+    background:var(--accent);color:#fff;font-size:14px;font-family:inherit;cursor:pointer}
+  button:hover{background:#0c447c}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .kpi{border-left:3px solid var(--accent);padding-left:12px}
+  .kpi.main{border-left-color:var(--gold)}
+  .kpi .n{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .u{font-size:12.5px;color:var(--muted);font-weight:400}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th{font-weight:500;color:var(--muted);font-size:12.5px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .msg{padding:10px 12px;border-radius:6px;font-size:13.5px;margin-top:10px}
+  .msg.warn{background:#fdf6ec;border-left:3px solid var(--warn);color:#7a4a06}
+  .msg.bad{background:#fcebeb;border-left:3px solid var(--danger);color:#7d2020}
+  .msg.ok{background:#eef5fb;border-left:3px solid var(--accent);color:#154a80}
+  .foot{color:var(--muted);font-size:12.5px;line-height:1.7}
+  .foot b{color:var(--ink);font-weight:500}
+  h2{font-size:15px;font-weight:600;margin:0 0 12px}
+  .breakdown{margin:14px 0 0;padding:12px 14px;background:#faf8f2;border:1px solid var(--line);
+             border-radius:8px;font-size:13.5px;line-height:1.9}
+  .breakdown .row{display:flex;justify-content:space-between;gap:12px}
+  .breakdown .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .breakdown .sep{border-top:1px dashed var(--line);margin:6px 0}
+  .breakdown .total{font-weight:600;color:var(--ink)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>每日摄入估算</h1>
+  <p class="sub">方案 B：日常活动系数（步数）+ 超额运动量（训练）× 折损。先算起点，再用两周真实记录校准它。</p>
+
+  <div class="card">
+    <h2>身体数据</h2>
+    <div class="grid">
+      <div><label>性别</label>
+        <select id="sex"><option value="m">男</option><option value="f">女</option></select></div>
+      <div><label>年龄（岁）</label><input id="age" type="number" value="20" min="15" max="80" step="0.5"></div>
+      <div><label>身高（cm）</label><input id="ht" type="number" value="184" min="130" max="220"></div>
+      <div><label>体重（kg）</label><input id="wt" type="number" value="75.25" min="35" max="200" step="0.1"></div>
+      <div><label>体脂率 %（可留空）</label><input id="bf" type="number" value="7.9" min="3" max="60" step="0.1" placeholder="未知则留空"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>日常活动（用非训练日的平均步数）</h2>
+    <div class="grid">
+      <div><label>日均步数</label><input id="steps" type="number" value="8000" min="0" max="50000" step="500"></div>
+      <div><label>日常系数（自动）</label><input id="dailyFactor" type="text" value="1.38" readonly style="background:#faf8f2"></div>
+    </div>
+    <div class="hint">为什么用非训练日：训练当天步数会和下面的超额运动量重复计算。若只有含训练的均步，请自行下调。</div>
+  </div>
+
+  <div class="card">
+    <h2>今日训练</h2>
+    <div class="grid">
+      <div><label>强度</label>
+        <select id="intensity">
+          <option value="2.5">轻 · 热身 / 拉伸 / 技术动作</option>
+          <option value="4" selected>中 · 常规力量，组间充分休息</option>
+          <option value="6">高 · 大重量 / 短间歇 / 循环</option>
+        </select></div>
+      <div><label>时长（分钟）</label><input id="dur" type="number" value="60" min="0" max="300" step="5"></div>
+      <div><label>NEAT-EAT 折损（0.7–1.0）</label><input id="discount" type="number" value="0.85" min="0.7" max="1" step="0.05"></div>
+    </div>
+    <div class="hint">折损 0.85 是默认起点：练完那天日常活动会自发减少，直接相加会高估。按体感调整。</div>
+  </div>
+
+  <div class="card">
+    <h2>校准计算 · 用体重曲线反推 TDEE</h2>
+    <p class="hint" style="margin:0 0 12px">至少 14 天、5 个以上晨重。填好点计算，结果自动填入下方校准框。</p>
+    <div class="grid">
+      <div><label>平均每日摄入（kcal）</label><input id="avgIn" type="number" value="" min="1000" max="6000" step="10" placeholder="这段时间的日均摄入"></div>
+      <div><label>每日体重（kg，逗号或空格分隔）</label><input id="weights" type="text" value="" placeholder="75.3, 75.1, 75.2, 74.9, 74.8, 74.6"></div>
+    </div>
+    <button id="calcCal" type="button">计算真实 TDEE</button>
+    <div id="calMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>校准与目标</h2>
+    <div class="grid">
+      <div><label>校准 TDEE（可选，留空则用公式）</label><input id="calibrated" type="number" value="" min="1000" max="6000" step="10" placeholder="用体重斜率反推的值"></div>
+      <div><label>目标区间</label>
+        <select id="goal">
+          <option value="-100" selected>微缺口（−100 kcal）</option>
+          <option value="0">维持（0）</option>
+          <option value="200">微盈余（+200 kcal）</option>
+          <option value="-300">缓减（−300 kcal）</option>
+        </select></div>
+    </div>
+    <div class="hint">校准值一旦填入，会覆盖上方全部估算，成为最终基准。这是把起点变精准的唯一方式。</div>
+  </div>
+
+  <div class="card">
+    <h2>结果</h2>
+    <div class="out">
+      <div class="kpi"><div class="n" id="bmr">—</div><div class="l">BMR（kcal/天）</div></div>
+      <div class="kpi"><div class="n" id="tdee">—</div><div class="l" id="tdeeLabel">TDEE（公式估算）</div></div>
+      <div class="kpi main"><div class="n" id="target">—</div><div class="l">建议摄入（kcal/天）</div></div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <div id="alerts"></div>
+
+    <table>
+      <thead><tr><th>营养素</th><th style="text-align:right">克/天</th><th style="text-align:right">kcal</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td>蛋白质</td><td class="num" id="p_g">—</td><td class="num" id="p_k">—</td><td id="p_note">—</td></tr>
+        <tr><td>脂肪</td><td class="num" id="f_g">—</td><td class="num" id="f_k">—</td><td id="f_note">—</td></tr>
+        <tr><td>碳水</td><td class="num" id="c_g">—</td><td class="num" id="c_k">—</td><td>剩余热量</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card foot">
+    <b>公式与误差</b><br>
+    BMR 用 Mifflin-St Jeor（男 10w+6.25h−5a+5，女 −161）；填了体脂则改用 Katch-McArdle（370+21.6×去脂体重）。两者都是人群平均，误差约 ±10%。<br>
+    日常系数由步数粗略映射：< 4k → 1.20 / 4–7k → 1.28 / 7–10k → 1.38 / 10–13k → 1.47 / ≥13k → 1.55。个体差异大，必须校准。<br>
+    超额运动量 = (MET − 1) × 体重 × 时长 × 折损。MET 取 2.5 / 4.0 / 6.0；减 1 是因为静息消耗已含在 BMR×日常系数里，不重复计算。<br><br>
+    <b>校准方法</b><br>
+    真实 TDEE = 平均摄入 − 7700 × 体重变化斜率（kg/天）。用最小二乘拟合斜率，不要首尾两点相减。至少 14–21 天、5 个以上晨重、7 天以上摄入记录；R² 低于 0.3 说明信号还在噪声里，不要采信。<br><br>
+    <b>这不是医疗建议</b>。BMI &lt; 18.5 还想减重、有进食障碍史、患慢性病、未满 18 岁、孕期哺乳期，先找医生或注册营养师。
+  </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+const r0 = n => Math.round(n);
+
+function stepFactor(steps){
+  if(steps === null || steps < 4000) return {f:1.20, label:'< 4,000（久坐）'};
+  if(steps < 7000)  return {f:1.28, label:'4,000–6,999（低活动）'};
+  if(steps < 10000) return {f:1.38, label:'7,000–9,999（中等）'};
+  if(steps < 13000) return {f:1.47, label:'10,000–12,999（活跃）'};
+  return {f:1.55, label:'≥ 13,000（很活跃）'};
+}
+
+function calc(){
+  const sex = $('sex').value;
+  const age = num('age'), ht = num('ht'), wt = num('wt'), bf = num('bf');
+  if(!age || !ht || !wt) return;
+
+  const alerts = [];
+
+  // --- BMR（保留原逻辑）---
+  let bmr, bmrSrc;
+  if(bf !== null && bf > 0){
+    const lbm = wt * (1 - bf/100);
+    bmr = 370 + 21.6 * lbm;
+    bmrSrc = 'Katch-McArdle';
+  } else {
+    bmr = 10*wt + 6.25*ht - 5*age + (sex === 'm' ? 5 : -161);
+    bmrSrc = 'Mifflin-St Jeor';
+  }
+
+  // --- 日常活动系数（步数）---
+  const step = stepFactor(num('steps'));
+  $('dailyFactor').value = step.f.toFixed(2);
+  const dailyBurn = bmr * step.f;
+
+  // --- 超额运动量（MET − 1，乘折损）---
+  const met = parseFloat($('intensity').value);
+  const durH = (num('dur') || 0) / 60;
+  const dRaw = num('discount');
+  const discount = dRaw === null ? 0.85 : Math.min(1, Math.max(0.7, dRaw));
+  const rawEx = (met - 1) * wt * durH;
+  const exKcal = rawEx * discount;
+
+  // --- TDEE：校准值优先 ---
+  const formulaTdee = dailyBurn + exKcal;
+  const cal = num('calibrated');
+  const useCal = cal !== null && cal > 0;
+  const tdee = useCal ? cal : formulaTdee;
+
+  // --- 目标摄入（固定 kcal 区间）---
+  const delta = parseFloat($('goal').value);
+  let target = tdee + delta;
+
+  // --- 安全下限（保留原逻辑）---
+  const floorBMR = bmr;
+  const floorHard = sex === 'm' ? 1500 : 1200;
+  const floor = Math.max(floorBMR, floorHard);
+  let clamped = false;
+  if(target < floor){ target = floor; clamped = true; }
+
+  // --- 三大营养素（保留原逻辑）---
+  const lowBF = (bf !== null && bf < 12 && sex === 'm') || (bf !== null && bf < 20 && sex === 'f');
+  const pLow = 1.6, pHigh = lowBF ? 3.1 : 2.4;
+  const pBase = lowBF ? wt * (1 - (bf||0)/100) : wt;
+  const pMid = lowBF ? pBase * 2.6 : wt * 2.0;
+  const pG = r0(pMid), pK = pG * 4;
+  const fG = r0(Math.max(wt * 0.6, target * 0.20 / 9)), fK = fG * 9;
+  let cK = target - pK - fK;
+  if(cK < 0){ cK = 0; alerts.push(['bad','蛋白质 + 脂肪已超过总热量，请降低目标或提高总摄入。']); }
+  const cG = r0(cK / 4);
+
+  // --- 输出 ---
+  $('bmr').innerHTML = r0(bmr) + ' <span class="u">' + bmrSrc + '</span>';
+  $('tdee').textContent = r0(tdee);
+  $('tdeeLabel').textContent = useCal ? 'TDEE（校准覆盖）' : 'TDEE（公式估算）';
+  $('target').textContent = r0(target);
+
+  $('p_g').textContent = pG; $('p_k').textContent = pK;
+  $('p_note').textContent = lowBF
+    ? `按去脂体重 ${pBase.toFixed(1)}kg × 2.6`
+    : `按体重 ${wt}kg × 2.0（区间 ${r0(wt*pLow)}–${r0(wt*pHigh)}g）`;
+  $('f_g').textContent = fG; $('f_k').textContent = fK;
+  $('f_note').textContent = '≥0.6g/kg 且 ≥20% 热量';
+  $('c_g').textContent = cG; $('c_k').textContent = r0(cK);
+
+  // --- 分解明细 ---
+  const rows = [
+    ['BMR', r0(bmr) + ' kcal'],
+    [`日常活动 ×${step.f.toFixed(2)}（${step.label}）`, r0(dailyBurn) + ' kcal'],
+    [`超额运动 (${met} − 1) × ${wt}kg × ${durH.toFixed(2)}h`, r0(rawEx) + ' kcal'],
+    [`折损 ×${discount.toFixed(2)} 后`, r0(exKcal) + ' kcal']
+  ];
+  let html = '';
+  for(const [a,b] of rows) html += `<div class="row"><span>${a}</span><span>${b}</span></div>`;
+  html += '<div class="sep"></div>';
+  html += `<div class="row total"><span>公式 TDEE</span><span>${r0(formulaTdee)} kcal</span></div>`;
+  if(useCal) html += `<div class="row total"><span>校准 TDEE（覆盖）</span><span>${r0(cal)} kcal</span></div>`;
+  html += `<div class="row"><span>目标区间</span><span>${delta > 0 ? '+' : ''}${delta} kcal</span></div>`;
+  $('breakdown').innerHTML = html;
+
+  // --- 提示 ---
+  if(clamped){
+    alerts.push(['warn', `按目标算出的摄入低于安全下限，已抬到 ${r0(floor)} kcal（取 BMR 与通用下限的较大值）。继续往下压不会更快，只会掉肌肉和状态。`]);
+  }
+  const weeklyKg = Math.abs(delta) * 7 / 7700;
+  if(weeklyKg > wt * 0.01){
+    alerts.push(['warn', `当前速度约 ${weeklyKg.toFixed(2)} kg/周，超过体重的 1%/周。越瘦越该慢。`]);
+  }
+  if(!useCal){
+    alerts.push(['warn','尚未校准。这是起点估算，不是你的真实 TDEE——两周后用体重斜率回填。']);
+  }
+  if(num('steps') === null){
+    alerts.push(['warn','未填步数，日常系数按 1.20 处理。这会低估日常消耗。']);
+  }
+  if(bf !== null && bf < 8 && sex === 'm'){
+    alerts.push(['bad','男性体脂 < 8% 继续减脂风险明显上升，建议先维持或转向增肌。']);
+  }
+  if(sex === 'f' && bf !== null && bf < 18){
+    alerts.push(['bad','女性体脂 < 18% 继续减脂可能影响内分泌，建议先咨询专业人士。']);
+  }
+  if(age < 18){
+    alerts.push(['bad','未满 18 岁不建议自行控制热量，请咨询医生或营养师。']);
+  }
+
+  const box = $('alerts');
+  box.innerHTML = '';
+  if(alerts.length === 0){
+    box.innerHTML = '<div class="msg ok">当前参数没有触发安全红线，且已用校准值。记住：校准也要定期重做。</div>';
+  } else {
+    for(const [t, m] of alerts){
+      const d = document.createElement('div');
+      d.className = 'msg ' + t;
+      d.textContent = m;
+      box.appendChild(d);
+    }
+  }
+}
+
+// --- 校准：最小二乘拟合体重斜率 ---
+function calibrate(){
+  const avgIn = parseFloat($('avgIn').value);
+  const raw = $('weights').value.trim();
+  const msg = $('calMsg');
+  if(!isFinite(avgIn) || avgIn < 1000 || !raw){
+    msg.innerHTML = '<div class="msg warn">请填平均每日摄入和体重序列。</div>';
+    return;
+  }
+  const ys = raw.split(/[\s,，]+/).map(Number).filter(isFinite);
+  if(ys.length < 5){
+    msg.innerHTML = '<div class="msg warn">至少需要 5 个体重点；建议 14–21 天、5 个以上晨重。</div>';
+    return;
+  }
+  const xs = ys.map((_, i) => i);
+  const n = xs.length;
+  const mx = xs.reduce((a,b)=>a+b,0)/n;
+  const my = ys.reduce((a,b)=>a+b,0)/n;
+  let sxy = 0, sxx = 0;
+  for(let i=0;i<n;i++){
+    sxy += (xs[i]-mx)*(ys[i]-my);
+    sxx += (xs[i]-mx)*(xs[i]-mx);
+  }
+  const slope = sxx === 0 ? 0 : sxy/sxx;   // kg/天
+
+  // R²：判断信号是否盖过噪声
+  let ssRes = 0, ssTot = 0;
+  for(let i=0;i<n;i++){
+    const pred = my + slope*(xs[i]-mx);
+    ssRes += (ys[i]-pred)**2;
+    ssTot += (ys[i]-my)**2;
+  }
+  const r2 = ssTot === 0 ? 0 : 1 - ssRes/ssTot;
+
+  // 真实 TDEE = 平均摄入 − 7700 × 斜率
+  const tdee = avgIn - 7700*slope;
+  $('calibrated').value = Math.round(tdee);
+
+  const slopeW = (slope*7).toFixed(3);
+  let html = `<div class="msg ok">拟合 ${n} 个点：斜率 ${slopeW} kg/周，R² = ${r2.toFixed(2)}。真实 TDEE ≈ <b>${Math.round(tdee)}</b> kcal/天，已填入校准框。</div>`;
+  if(r2 < 0.3){
+    html += '<div class="msg warn">R² 低于 0.3——信号还在噪声里，这个斜率不要采信。延长到 21 天再算。</div>';
+  }
+  if(n < 14){
+    html += `<div class="msg warn">只有 ${n} 个点，短于建议的 14 天。方向可参考，数值别当真。</div>`;
+  }
+  msg.innerHTML = html;
+  calc();
+}
+
+$('calcCal').addEventListener('click', calibrate);
+
+document.querySelectorAll('input,select').forEach(el => {
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+calc();
+</script>
+</body>
+</html>

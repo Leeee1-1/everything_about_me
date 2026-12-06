@@ -2,6 +2,9 @@
 .DS_Store
 .venv/
 site/
+site_check/
+site_build_tmp/
+site_verify_*/
 __pycache__/
 *.pyc
 .env

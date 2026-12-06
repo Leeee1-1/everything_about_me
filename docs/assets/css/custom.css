@@ -1,0 +1,122 @@
+/* === 秋季主题：顶部金黄横幅 + 正文白底黑字 === */
+
+:root {
+  --autumn-50:  #fffbf0;
+  --autumn-100: #fdf3d8;
+  --autumn-200: #f6e3ad;
+  --autumn-300: #e9cb75;
+  --autumn-500: #c8952b;
+  --autumn-700: #8a5f14;
+  --ink:        #1a1a1a;
+}
+
+/* 顶部 header：秋日金黄 */
+.md-header {
+  background-color: var(--autumn-500) !important;
+  color: #fffdf7 !important;
+}
+.md-header__title,
+.md-header__button,
+.md-header .md-icon {
+  color: #fffdf7 !important;
+}
+.md-tabs {
+  background-color: var(--autumn-700) !important;
+}
+
+/* 名言横幅：花体。位于 header 之上，覆盖 Material 的 announce 区。 */
+[data-md-component="announce"],
+[data-md-component="announce"] .md-banner {
+  background: linear-gradient(180deg, var(--autumn-200) 0%, var(--autumn-100) 100%) !important;
+  border-bottom: 1px solid var(--autumn-300);
+  color: var(--autumn-700) !important;
+  width: 100%;
+}
+[data-md-component="announce"] .md-banner__inner {
+  max-width: none;
+  padding: 0;
+}
+.quote-banner {
+  padding: 24px 20px 22px;
+  /* 斜体衬线：保留书写感，但笔画独立、不连笔，可读性远高于连笔花体 */
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Baskerville", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(19px, 2.6vw, 32px);
+  line-height: 1.55;
+  letter-spacing: 0.6px;
+  color: var(--autumn-700);
+  text-shadow: 0 0.4px 0 rgba(138, 95, 20, 0.12);
+}
+.quote-banner q {
+  quotes: none;
+}
+.quote-banner::before {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 2px;
+  background: var(--autumn-500);
+  margin: 0 auto 12px;
+  opacity: 0.7;
+}
+
+/* 正文严格白底黑字 */
+.md-main {
+  background-color: #ffffff !important;
+}
+.md-content__inner {
+  color: var(--ink) !important;
+}
+.md-content__inner p,
+.md-content__inner li,
+.md-content__inner td,
+.md-content__inner th {
+  color: var(--ink) !important;
+}
+
+/* 左侧导航：浅秋底，选中态用秋金 */
+.md-sidebar--primary {
+  background-color: var(--autumn-50) !important;
+}
+.md-nav__link--active {
+  color: var(--autumn-700) !important;
+  font-weight: 500;
+}
+.md-nav__item .md-nav__link--active::before {
+  border-left-color: var(--autumn-500) !important;
+}
+
+/* 右侧二级目录：保持浅底、可读 */
+.md-sidebar--secondary {
+  background-color: #ffffff !important;
+}
+
+/* 表格与引用块轻微呼应秋色，不改正文颜色 */
+.md-content__inner blockquote {
+  border-left-color: var(--autumn-500) !important;
+  background-color: var(--autumn-50);
+}
+.md-content__inner table th {
+  background-color: var(--autumn-100);
+}
+
+/* 深色模式：保留秋金强调，正文仍高对比 */
+[data-md-color-scheme="slate"] .md-header {
+  background-color: var(--autumn-700) !important;
+}
+[data-md-color-scheme="slate"] .quote-banner {
+  background: #3a2c12;
+  color: #f6e3ad;
+  border-bottom-color: var(--autumn-700);
+  text-shadow: none;
+}
+[data-md-color-scheme="slate"] .md-main {
+  background-color: #1e1e1e !important;
+}
+[data-md-color-scheme="slate"] .md-content__inner p,
+[data-md-color-scheme="slate"] .md-content__inner li,
+[data-md-color-scheme="slate"] .md-content__inner td,
+[data-md-color-scheme="slate"] .md-content__inner th {
+  color: #e8e8e8 !important;
+}

@@ -1,31 +1,61 @@
 site_name: Everything about me
 site_description: 一个人的学习、判断与项目档案
+site_url: https://liruiyang.github.io/everything-about-me/
 docs_dir: docs
 site_dir: site
+copyright: Copyright &copy; 2026 Everything about me
 
 theme:
   name: material
   language: zh
+  custom_dir: overrides
   features:
     - navigation.sections
+    - navigation.expand
     - navigation.top
     - search.suggest
     - search.highlight
+    - toc.follow
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: amber
+      accent: amber
       toggle:
         icon: material/weather-night
         name: 切到深色
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: amber
+      accent: amber
       toggle:
         icon: material/weather-sunny
         name: 切到浅色
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
 
 nav:
+  - 前言: index.md
+  - knowledge:
+      - 概览: knowledge/index.md
+      - 卡点索引: knowledge/gaps.md
+  - program:
+      - 概览: program/index.md
+      - 项目背后的判断: program/ideas.md
   - thinking:
-      - 健康: thinking/health/principles.md
+      - 概览: thinking/index.md
+      - 关于健康: thinking/health/关于健康.md
+      - agent 资料补充: thinking/health/principles.md
+      - 食物热量参照表: thinking/health/食物热量参照表.md
+      - 参考动作安排: thinking/health/参考动作安排.md
+      - agent 补充与评价: thinking/agent-notes.md
+  - 工具:
+      - 热量计算器: thinking/health/calc.html
+      - 食谱建议器: thinking/health/diet_planner_v5.html
+
+extra_css:
+  - assets/css/custom.css
 
 markdown_extensions:
   - admonition
@@ -33,3 +63,6 @@ markdown_extensions:
   - md_in_html
   - pymdownx.details
   - pymdownx.superfences
+  - toc:
+      permalink: true
+      toc_depth: 3

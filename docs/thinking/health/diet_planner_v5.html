@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="SjLSLev2jS19imrazGwojY">
+<head data-page-node-id="SIjvfwzPISsFwqtzmWDNAD">
+<meta charset="utf-8" data-page-node-id="D1k0LUbWAAun4ntfOwp603">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="yRTpDn80T92cybNxL6FXGO">
+<title>一日饮食生成器 · 全营养素版</title>
+<style>
+:root{--bg:#faf9f7;--card:#fff;--line:#e3e0da;--ink:#23211e;--muted:#6b6660;
+  --accent:#185FA5;--gold:#b8860b;--warn:#b45309;--ok:#1D9E75}
+*{box-sizing:border-box}
+body{margin:0;padding:26px 18px 60px;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;font-size:14.5px;line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto}
+h1{font-size:19px;font-weight:600;margin:0 0 5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:6px;
+  font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #cfe0f3;border-color:var(--accent)}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+.breakfast{background:#fffcf5;border:1px solid var(--gold);border-radius:9px;padding:14px 16px;margin-bottom:14px}
+.breakfast h3,.plan h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:9px 0}
+.stat{border-left:2px solid var(--accent);padding-left:8px}
+.stat .n{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .l{font-size:10.5px;color:var(--muted);line-height:1.35}
+.stat.hit{border-left-color:var(--ok)}
+.stat.over{border-left-color:#c0392b}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--muted);font-size:12px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.src{font-size:11px;color:var(--muted)}
+.plan{border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.plan.cook{border-left:3px solid var(--ok)}
+.plan.takeout{border-left:3px solid #7F77DD}
+.empty{padding:18px;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:8px}
+.src{font-size:12px;color:var(--muted);line-height:1.8}
+.src b{color:var(--ink);font-weight:500}
+code{background:#f1efe8;padding:1px 5px;border-radius:3px;font-size:12px}
+.warnbox{background:#fdf6ec;border-left:3px solid var(--warn);color:#7a4a06;padding:9px 12px;border-radius:6px;font-size:12.5px;margin-top:9px}
+.goal{background:#f1f8f4;border:1px solid #c6e0d0;border-radius:8px;padding:10px 13px;font-size:12.5px;margin-bottom:14px}
+.goal b{color:var(--ink)}
+</style>
+</head>
+<body data-page-node-id="i3tafe3PtuF2k2LszFJXZh">
+<div class="wrap" data-page-node-id="uEuCLfE1cIYiSThZDvzUz0">
+
+<h1 data-page-node-id="O7s66sjL6MkgZT8MmHoRBQ">一日饮食生成器</h1>
+<p class="sub" data-page-node-id="Kw9hVUuLIQ5ESu5l4SjpZv">蛋白、脂肪、碳水、纤维四者一起看。自己做必须含肉/水产，主食与蔬菜各两类搭配。</p>
+
+<div class="card" data-page-node-id="ubJtE3NHcET5aC3otrTS31">
+  <h2 data-page-node-id="W3vbfl1rCVg50wg5vh184a">输入</h2>
+  <div class="grid" data-page-node-id="kIcVkSzbN5kJpFGeuB3FfF">
+    <div data-page-node-id="7AQCua7Jk46R4Y1CiDyTDM"><label data-page-node-id="WMfBOvaNNxZaPOpZMvi7HK">日预算（元）</label><input id="budget" type="number" value="51" min="15" max="150" step="1" data-page-node-id="tBbNwsRZd3yJkxrPFrOqSq"></div>
+    <div data-page-node-id="bNDsNoIXLZwtir3YEI2DU0"><label data-page-node-id="ZoyebRL5CRgrh8AbmV7aN0">基准热量（kcal）</label><input id="kcal" type="number" value="2457" min="1200" max="5000" step="10" data-page-node-id="3Dj7uW1Dg9WkypcomCoVrX"></div>
+    <div data-page-node-id="tXpDEw93dYF3FPm2hVbLzd"><label data-page-node-id="GOqj62CO0nSmTvpDx3AP2x">体重（kg，定脂肪下限）</label><input id="wt" type="number" value="75.25" min="35" max="200" step="0.1" data-page-node-id="AQ4QuhepzQgftshUcjtFJ8"></div>
+    <div data-page-node-id="c1GHz8AVUjOCfzFBLZYwFw"><label data-page-node-id="dV4WOEbUmDNrzGHlKL6t3x">蛋白下限（g）</label><input id="protein" type="number" value="130" min="50" max="300" step="5" data-page-node-id="OBxIrNxV0js8uH4nyREeCH"></div>
+    <div data-page-node-id="UFAhvGI4L4gmcJfNqcEdXQ"><label data-page-node-id="8sBSGFax56K361khQG4E3D">早餐模式</label>
+      <select id="bmode" data-page-node-id="BUk1wPKk0HlHw3VifkeTYG">
+        <option value="auto" selected data-page-node-id="YUFCRj13zhVh0bbfjVsqxL">自动匹配</option>
+        <option value="e2w2" data-page-node-id="SBc1EyOrGURFrYe5W0GLG6">2 全蛋 + 2 蛋白（标准）</option>
+        <option value="e1w2" data-page-node-id="YTl4387sbexChlDuSQlIP1">1 全蛋 + 2 蛋白（低热量）</option>
+        <option value="e1w1" data-page-node-id="UdPMBnRlvCfQRC9xCRz6JT">1 全蛋 + 1 蛋白（更低）</option>
+        <option value="e3w1" data-page-node-id="iUBXTci5FLdZX2HcWc5k8d">3 全蛋 + 1 蛋白（高蛋白）</option>
+        <option value="e2w1" data-page-node-id="Lr2IgwTAzbGo1UAKJgkNV9">2 全蛋 + 1 蛋白（适中）</option>
+        <option value="e0w3" data-page-node-id="RtgyvDdtH9HuMk5Jm2CZJB">0 全蛋 + 3 蛋白（低脂）</option>
+      </select></div>
+  </div>
+  <div id="goalBox" data-page-node-id="q0OXki10XBad5cR4cxSHOD"></div>
+  <div class="note" data-page-node-id="ingVlSxaaiucgovE4Q2teN">早餐只调鸡蛋数量与全蛋/蛋白比例，红薯 150 g + 豆浆 300 ml 固定。硬规则：一天最多一个 ≥25 元的餐。</div>
+</div>
+
+<div id="breakfastBox" data-page-node-id="VTX9zWbHdVceT3Do72GiAt"></div>
+<div id="result" data-page-node-id="x8IkOynDZI3r4GdS88fOeQ"></div>
+
+<div class="card">
+  <h2>食堂常见菜 · 分量与营养参考</h2>
+  <div class="note" style="margin:0 0 10px">以下是表里 <code>category=食堂外卖/快餐</code> 但<strong>没有标价格</strong>的条目。分量和营养来自表格，价格留空——按你所在食堂的实际价格填。不参与上面的预算优化。</div>
+  <table id="canteenTable"></table>
+</div>
+
+<div class="card src" data-page-node-id="4ub15eHkDDMjAjC60jHOJF">
+  <b data-page-node-id="X0PM2RQXQHWavrmOeM6Kqp">数据口径</b><br data-page-node-id="iF9MWwXEKw4jybIYktWubj">
+  <code data-page-node-id="XYHsUfMBvfbC7bAAmX1xqy">foods-cn.csv</code> 营养值为<strong data-page-node-id="RxOYxUVhqrfqj5CRSOwn1E">每 100 g</strong>，按 <code data-page-node-id="0uc6mlyGGmRWy4OqWr7EKF">×克重÷100</code> 计算。外卖/堂食条目的分量、营养、价格<strong>全部取自你原表</strong>（蘸水菜 836 g、麻辣烫 600 g 等），不再用我估的价格；食堂常见菜表里没价格，只列分量与营养作参考。<br data-page-node-id="s4BzLcp0IRxTHl0qYajhin">
+  <b data-page-node-id="q1RN3EdRr6EuEMGvWP3uVf">膳食纤维</b>：表里无此字段，纤维值手工估算并标注，仅作相对比较。<br data-page-node-id="xRlLLe8V4LodTuGGeRr89g">
+  <b data-page-node-id="0jO10g5VJeUTJKFIV1hV6Z">脂肪下限</b> = max(0.6 g/kg 体重, 总热量的 20% ÷ 9)；<b data-page-node-id="jiL1mpkAqysf1oQeB6J3ad">脂肪上限</b> = 总热量的 35% ÷ 9；<b data-page-node-id="iL2kafk7spaMeBtzn42GmQ">碳水下限</b> = 130 g（大脑基础葡萄糖需求）；<b data-page-node-id="QFLv1B9V6dhLvBAegWCLH1">蛋白上限</b> = 180 g。<br data-page-node-id="soeyXiJfJFLSe7BWNVgLU1">
+  <b data-page-node-id="hkcb6pa5HYmlYDQeint8cI">算法</b>：早餐 6 档自动匹配；自己做 = 1 种肉/水产 + 1 种辅助蛋白 + 2 种主食 + 2 种蔬菜 + 可选水果/坚果，按「热量差 + 四项营养素越界惩罚」排序；食堂 = 1–2 餐 + 间餐，同一评分。
+</div>
+
+</div>
+
+<script>
+// 营养=每100g。g=每份克重。fib=每100g纤维（估算）。price=每份价格。
+const F = (n,g,kcal,p,c,f,fib,price,src,bonus) => ({n,g,kcal,p,c,f,fib,price,src,bonus:bonus||0});
+
+// bonus = 多样性偏好分（负分=优先入选）。贵肉蛋白性价比低，不加权就永远选不上。
+const MEATS = [
+  F('鸡胸肉(生)',150,118,24.0,0,1.9,0,3,'估算',0),
+  F('猪里脊(生)',100,155,20.2,0.7,7.9,0,5,'估算',-70),
+  F('猪瘦肉(生)',100,143,20.3,1.5,6.2,0,4,'估算',-40),
+  F('瘦牛肉(生)',100,106,20.2,1.2,2.3,0,6,'估算',-90),
+  F('鸡腿肉(去皮熟)',100,170,27.0,0,6.0,0,4,'估算',-30),
+  F('大虾',100,99,18.0,1.0,1.0,0,8,'估算',-120),
+  F('龙利鱼',100,85,17.0,0,1.5,0,6,'估算',-100),
+  F('鳕鱼(深海)',100,88,20.4,0,0.5,0,8,'估算',-120),
+  F('三文鱼(深海)',100,208,20.0,0,13.0,0,12,'估算',-90),
+  F('北豆腐',150,101,12.2,3.0,4.8,0.5,2,'估算',-20),
+  F('猪肝',100,129,19.3,5.0,3.5,0,3,'估算',-30)
+];
+const AUX = [
+  {label:'无',items:[]},
+  {label:'鸡蛋 ×2',items:[F('鸡蛋',50,144,13.3,2.8,8.8,0,1,'采购清单')],qty:2},
+  {label:'蛋白 ×2',items:[F('蛋白',33,52,11.0,0.7,0.2,0,0.5,'估算')],qty:2},
+  {label:'即食鸡胸 ×1',items:[F('即食鸡胸(囤货)',100,110,23,2,1.5,0,5,'你提供')],qty:1},
+  {label:'乳清蛋白粉 ×1',items:[F('乳清蛋白粉',30,400,80,10,5,0,6,'你提供')],qty:1}
+];
+// 固定搭配，保证主食与蔬菜多样
+const STAPLE_PAIRS = [
+  [F('米饭(熟)',150,116,2.6,25.9,0.3,0.3,1.5,'估算'), F('红薯(蒸)',150,90,1.1,20.1,0.2,2.0,2,'估算')],
+  [F('米饭(熟)',150,116,2.6,25.9,0.3,0.3,1.5,'估算'), F('玉米(鲜)',200,112,4.0,22.8,1.2,2.7,2,'采购清单')],
+  [F('红薯(蒸)',150,90,1.1,20.1,0.2,2.0,2,'估算'),     F('燕麦片(干)',40,377,15,66,7,10.6,2,'估算')],
+  [F('玉米(鲜)',200,112,4.0,22.8,1.2,2.7,2,'采购清单'), F('荞麦面(煮)',200,99,3.4,20,0.5,1.5,2.5,'估算')],
+  [F('米饭(熟)',150,116,2.6,25.9,0.3,0.3,1.5,'估算'), F('土豆(蒸)',150,76,2.0,17.2,0.2,1.5,1.5,'估算')],
+  [F('全麦面包',35,246,9.0,41,3.5,6.0,2,'估算'),       F('红薯(蒸)',150,90,1.1,20.1,0.2,2.0,2,'估算')]
+];
+const VEGE_PAIRS = [
+  [F('西兰花',150,36,4.1,4.3,0.6,2.6,3,'估算'), F('番茄',150,20,0.9,4.0,0.2,1.2,2,'估算')],
+  [F('菠菜',150,28,2.6,4.5,0.3,2.2,2,'估算'),   F('黄瓜',200,16,0.8,2.9,0.2,0.5,2,'估算')],
+  [F('生菜',100,15,1.3,2.0,0.3,1.0,2,'估算'),   F('香菇(鲜)',100,26,2.2,5.2,0.3,3.3,3,'估算')],
+  [F('豆角',150,34,2.5,5.7,0.2,2.1,3,'估算'),   F('番茄',150,20,0.9,4.0,0.2,1.2,2,'估算')],
+  [F('西兰花',150,36,4.1,4.3,0.6,2.6,3,'估算'), F('黄瓜',200,16,0.8,2.9,0.2,0.5,2,'估算')],
+  [F('胡萝卜',120,39,1.0,8.8,0.2,2.5,2,'估算'), F('西兰花',150,36,4.1,4.3,0.6,2.6,3,'估算')],
+  [F('木耳(泡发)',100,27,1.5,6.0,0.1,2.6,3,'估算'), F('菠菜',150,28,2.6,4.5,0.3,2.2,2,'估算')],
+  [F('青椒',100,22,1.4,5.4,0.3,1.7,2,'估算'),   F('香菇(鲜)',100,26,2.2,5.2,0.3,3.3,3,'估算')],
+  [F('海带',100,13,1.2,2.1,0.1,0.5,2,'估算'),   F('番茄',150,20,0.9,4.0,0.2,1.2,2,'估算')],
+  [F('秋葵',100,37,1.8,8.0,0.2,3.2,3,'估算'),   F('玉米笋/芦笋',100,20,2.2,3.0,0.1,1.9,4,'估算')],
+  [F('卷心菜',150,24,1.5,4.6,0.2,1.5,2,'估算'), F('芹菜',150,22,1.2,4.5,0.2,1.6,2,'估算')],
+  [F('南瓜',150,23,0.7,5.3,0.1,1.1,2,'估算'),   F('豆角',150,34,2.5,5.7,0.2,2.1,3,'估算')]
+];
+const FRUITS = [
+  null,
+  F('香蕉',120,93,1.4,22,0.2,2.6,2,'估算'),
+  F('苹果',200,52,0.2,13.5,0.2,2.4,3,'估算'),
+  F('蓝莓',125,57,0.7,14.5,0.3,2.4,6,'估算')
+];
+const NUTS = [null, F('混合坚果',30,600,20,20,50,8,4,'估算'), F('花生(炒)',30,574,24.1,21.7,44.3,8.5,3,'估算')];
+
+// 外卖/食堂：全部来自 foods-cn.csv，按 source 分两组。
+// 「你提供」= 你自己表格里的真实分量与价格；「参考」= 食堂常见菜，表里无价格，price=null。
+const YOURS = [
+  F('蘸水菜套餐',836,110,7.8,14.0,2.4,2.0,18,'你提供·836g'),
+  F('麻辣烫',600,92,3.3,8.3,5.0,2.0,25,'你提供·600g'),
+  F('红三剁+米饭',600,142,5.8,20.0,5.8,1.5,12.5,'你提供·600g'),
+  F('食堂鸡腿套餐',700,129,7.4,16.4,5.7,1.5,16.3,'你提供·700g'),
+  F('牛肉水饺+青菜',450,144,4.4,19.1,3.8,1.8,22,'你提供·450g'),
+  F('沙县拌面',300,150,4.0,21.7,5.0,0.8,10,'连锁·300g'),
+  F('便利店饭团',110,209,5.5,36.4,4.5,0.8,7,'连锁·110g'),
+  F('关东煮(3串)',150,100,8.0,6.7,4.7,1.5,9,'连锁·150g'),
+  F('麦当劳巨无霸',215,256,11.6,20.9,14.0,1.5,15,'连锁·215g'),
+  F('肯德基原味鸡',100,300,22.0,8.0,20.0,0.5,12,'连锁·100g'),
+  F('酸奶(无糖)',150,72,3.5,5.0,3.5,0,7.9,'你提供·150g'),
+  F('乳清蛋白粉',30,400,80.0,10.0,5.0,0,6,'你提供·30g')
+];
+// 食堂常见菜：表里只有分量和营养，没有价格。price=null，只作参考不参与预算优化。
+const CANTEEN = [
+  F('兰州牛肉拉面',600,92,4.2,12.5,2.5,1.0,null,'参考·600g'),
+  F('黄焖鸡米饭',700,100,5.0,12.1,3.6,1.5,null,'参考·700g'),
+  F('蛋炒饭',400,155,4.5,24.0,5.0,0.5,null,'参考·400g'),
+  F('番茄炒蛋',200,90,4.5,4.0,6.0,0.8,null,'参考·200g'),
+  F('宫保鸡丁',250,160,10.0,8.0,10.0,1.0,null,'参考·250g'),
+  F('红烧肉',150,330,8.0,6.0,30.5,0.5,null,'参考·150g'),
+  F('水煮鱼',400,175,8.8,1.3,15.0,0.8,null,'参考·400g'),
+  F('麻辣香锅',500,180,7.0,8.0,13.0,2.0,null,'参考·500g'),
+  F('煎饼果子',200,225,6.0,27.5,9.5,1.0,null,'参考·200g'),
+  F('鸡公煲',700,114,5.7,10.0,5.7,1.5,null,'参考·700g'),
+  F('鸡胸肉沙拉(无酱)',250,80,10.0,4.0,2.8,2.5,null,'参考·250g'),
+  F('火锅(一顿)',800,125,6.3,7.5,8.1,2.0,null,'参考·800g')
+];
+const TAKEOUT = YOURS;
+
+const BREAKFAST_MAIN = F('红薯(蒸)',150,90,1.1,20.1,0.2,2.0,2,'估算');
+const BREAKFAST_DRINK= F('无糖豆浆',300,31,3.0,1.2,1.6,1.0,2.5,'估算');
+const BREAKFASTS = {
+  e2w2:{label:'2 全蛋 + 2 蛋白（标准）',eggs:2,whites:2},
+  e1w2:{label:'1 全蛋 + 2 蛋白（低热量）',eggs:1,whites:2},
+  e1w1:{label:'1 全蛋 + 1 蛋白（更低）',eggs:1,whites:1},
+  e3w1:{label:'3 全蛋 + 1 蛋白（高蛋白）',eggs:3,whites:1},
+  e2w1:{label:'2 全蛋 + 1 蛋白（适中）',eggs:2,whites:1},
+  e0w3:{label:'0 全蛋 + 3 蛋白（低脂）',eggs:0,whites:3}
+};
+const EGG=F('鸡蛋',50,144,13.3,2.8,8.8,0,1,'采购清单');
+const WHITE=F('蛋白',33,52,11.0,0.7,0.2,0,0.5,'估算');
+
+function nut(f,qty){
+  qty = qty || 1;
+  return {n:f.n,qty,g:f.g*qty,cost:+(f.price*qty).toFixed(1),
+    kcal:Math.round(f.kcal*f.g*qty/100),
+    p:+(f.p*f.g*qty/100).toFixed(1), c:+(f.c*f.g*qty/100).toFixed(1),
+    fat:+(f.f*f.g*qty/100).toFixed(1), fib:+(f.fib*f.g*qty/100).toFixed(1),
+    src:f.src, bonus:f.bonus||0};
+}
+function total(items){
+  return {cost:+items.reduce((s,x)=>s+x.cost,0).toFixed(1),
+    kcal:items.reduce((s,x)=>s+x.kcal,0),
+    p:+items.reduce((s,x)=>s+x.p,0).toFixed(1),
+    c:+items.reduce((s,x)=>s+x.c,0).toFixed(1),
+    fat:+items.reduce((s,x)=>s+x.fat,0).toFixed(1),
+    fib:+items.reduce((s,x)=>s+x.fib,0).toFixed(1)};
+}
+let GOAL={};
+function score(t,K,bonus){
+  return Math.abs(t.kcal-K)
+    + Math.max(0,GOAL.minP-t.p)*20 + Math.max(0,t.p-GOAL.maxP)*2
+    + Math.max(0,GOAL.fatMin-t.fat)*12 + Math.max(0,t.fat-GOAL.fatMax)*5
+    + Math.max(0,GOAL.cMin-t.c)*8
+    + (bonus||0);
+}
+
+function breakfastItems(key){
+  const b=BREAKFASTS[key], out=[];
+  if(b.eggs>0) out.push(nut(EGG,b.eggs));
+  if(b.whites>0) out.push(nut(WHITE,b.whites));
+  out.push(nut(BREAKFAST_MAIN,1),nut(BREAKFAST_DRINK,1));
+  return out;
+}
+
+// 预算一个组合的最低热量：两块主食各 1 份、两份蔬菜各 1 份、肉 1 份。
+// 若这可能达到的最低值都超过目标 600 kcal，整组剪掉。
+function cookMinKcal(){
+  let min=Infinity;
+  for(const meat of MEATS){
+    const m0=meat.kcal*meat.g/100;
+    for(const sp of STAPLE_PAIRS) for(const vp of VEGE_PAIRS){
+      const base=m0+sp[0].kcal*sp[0].g/100+sp[1].kcal*sp[1].g/100
+                  +vp[0].kcal*vp[0].g/100+vp[1].kcal*vp[1].g/100;
+      if(base<min) min=base;
+    }
+  }
+  return min;
+}
+const COOK_MIN_KCAL = cookMinKcal();
+const cookCache = new Map();
+
+function buildCook(budget,K){
+  const key = budget.toFixed(1)+'|'+K;
+  if(cookCache.has(key)) return cookCache.get(key);
+  const out=[];
+  for(const meat of MEATS) for(let mq=1;mq<=2;mq++){
+    const m=nut(meat,mq);
+    if(m.g>400) continue;
+    for(const aux of AUX){
+      const auxItems = aux.items.map(f=>nut(f,aux.qty||1));
+      for(const sp of STAPLE_PAIRS) for(let saq=1;saq<=2;saq++)
+      for(const vp of VEGE_PAIRS) for(let vq=1;vq<=2;vq++)
+      for(const fr of FRUITS) for(const nu of NUTS){
+        // 先估热量上限：所有份数取当前值，别建对象
+        let k=m.kcal;
+        for(const f of auxItems) k+=f.kcal;
+        k+=sp[0].kcal*sp[0].g*saq/100+sp[1].kcal*sp[1].g*saq/100;
+        k+=vp[0].kcal*vp[0].g*vq/100+vp[1].kcal*vp[1].g*vq/100;
+        if(fr) k+=fr.kcal*fr.g/100;
+        if(nu) k+=nu.kcal*nu.g/100;
+        if(k>K+600) continue;
+        const items=[m,...auxItems,nut(sp[0],saq),nut(sp[1],saq),nut(vp[0],vq),nut(vp[1],vq)];
+        if(fr) items.push(nut(fr,1));
+        if(nu) items.push(nut(nu,1));
+        const t=total(items);
+        if(t.cost>budget+0.01) continue;
+        out.push({items,t,s:score(t,K,m.bonus)});
+      }
+    }
+  }
+  out.sort((a,b)=>a.s-b.s);
+  const best = out[0];
+  cookCache.set(key,best);
+  return best;
+}
+
+function buildTakeout(budget,K){
+  const out=[];
+  for(let i=0;i<TAKEOUT.length;i++) for(let j=i;j<TAKEOUT.length;j++){
+    const mains=i===j?[TAKEOUT[i]]:[TAKEOUT[i],TAKEOUT[j]];
+    if(mains.filter(x=>x.price>=25).length>1) continue;
+    for(const snack of [null,...TAKEOUT]){
+      if(snack&&snack.price>8) continue;
+      const items=[...mains,...(snack?[snack]:[])].map(x=>nut(x,1));
+      const t=total(items);
+      if(t.cost>budget+0.01) continue;
+      out.push({items,t,s:score(t,K)});
+    }
+  }
+  out.sort((a,b)=>a.s-b.s);
+  return out[0];
+}
+
+function stats(t,budget,K,showGoal){
+  const rows=[
+    ['元',t.cost.toFixed(1),budget!=null?('预算 '+budget):'',t.cost<=budget],
+    ['kcal',t.kcal,K,Math.abs(t.kcal-K)<=150],
+    ['蛋白 g',t.p,showGoal?(GOAL.minP+'–'+GOAL.maxP):'',t.p>=GOAL.minP&&t.p<=GOAL.maxP],
+    ['脂肪 g',t.fat,showGoal?(GOAL.fatMin.toFixed(0)+'–'+GOAL.fatMax.toFixed(0)):'',t.fat>=GOAL.fatMin&&t.fat<=GOAL.fatMax],
+    ['碳水 g',t.c,showGoal?('≥'+GOAL.cMin):'',t.c>=GOAL.cMin],
+    ['纤维 g',t.fib,'≥25',t.fib>=25]
+  ];
+  let h='<div class="stats">';
+  for(const [l,n,ref,ok] of rows){
+    h+=`<div class="stat ${ok?'hit':'over'}"><div class="n">${n}</div><div class="l">${l}${ref?' / '+ref:''}</div></div>`;
+  }
+  return h+'</div>';
+}
+function table(items){
+  let h='<table><thead><tr><th>选什么</th><th class="num">份</th><th class="num">克重</th><th class="num">元</th><th class="num">kcal</th><th class="num">蛋白</th><th class="num">脂肪</th><th class="num">碳水</th><th class="num">纤维</th><th>来源</th></tr></thead><tbody>';
+  for(const x of items){
+    h+=`<tr><td>${x.n}</td><td class="num">${x.qty}</td><td class="num">${x.g}g</td><td class="num">${x.cost.toFixed(1)}</td><td class="num">${x.kcal}</td><td class="num">${x.p}</td><td class="num">${x.fat}</td><td class="num">${x.c}</td><td class="num">${x.fib}</td><td class="src">${x.src}</td></tr>`;
+  }
+  return h+'</tbody></table>';
+}
+function renderPlan(title,cls,plan,budget,K,all){
+  if(!plan) return `<div class="plan ${cls}"><h3>${title}</h3><div class="empty">预算内没有满足条件的组合。</div></div>`;
+  const t=plan.t;
+  let h=`<div class="plan ${cls}"><h3>${title}</h3>`;
+  h+=stats(t,budget,K,true);
+  h+=table(plan.items);
+  h+=`<div class="note" style="margin-bottom:0">全天合计（含早餐）：<b>${(t.cost+all.cost).toFixed(1)} 元 / ${t.kcal+all.kcal} kcal / 蛋白 ${(t.p+all.p).toFixed(1)} g / 脂肪 ${(t.fat+all.fat).toFixed(1)} g / 碳水 ${(t.c+all.c).toFixed(1)} g / 纤维 ${(t.fib+all.fib).toFixed(1)} g</b></div>`;
+  if(t.fib+all.fib<25) h+='<div class="warnbox">纤维低于 25 g。可把蔬菜换成西兰花/香菇，或加燕麦、坚果。</div>';
+  return h+'</div>';
+}
+
+function generate(){
+  const B=parseFloat(document.getElementById('budget').value);
+  const K=parseFloat(document.getElementById('kcal').value);
+  const wt=parseFloat(document.getElementById('wt').value);
+  const minP=parseFloat(document.getElementById('protein').value);
+  const mode=document.getElementById('bmode').value;
+  GOAL={minP,maxP:180,fatMin:Math.max(0.6*wt,K*0.20/9),fatMax:K*0.35/9,cMin:130};
+  document.getElementById('goalBox').innerHTML=
+    `<div class="goal"><b>本日目标</b>：蛋白 ${GOAL.minP}–${GOAL.maxP} g ｜ 脂肪 ${GOAL.fatMin.toFixed(0)}–${GOAL.fatMax.toFixed(0)} g ｜ 碳水 ≥${GOAL.cMin} g ｜ 纤维 ≥25 g。脂肪下限取 0.6g/kg 与 20% 热量的较大值。</div>`;
+
+  let chosenKey=mode;
+  if(mode==='auto'){
+    let best=null;
+    for(const key of Object.keys(BREAKFASTS)){
+      const bt=total(breakfastItems(key));
+      const remB=B-bt.cost,remK=K-bt.kcal;
+      const c=buildCook(remB,remK),t=buildTakeout(remB,remK);
+      const s=(c?Math.abs(c.t.kcal-remK):9999)+(t?Math.abs(t.t.kcal-remK):9999);
+      if(best===null||s<best.s) best={key,s};
+    }
+    chosenKey=best.key;
+  }
+  const bItems=breakfastItems(chosenKey), bt=total(bItems);
+  const remB=B-bt.cost, remK=K-bt.kcal;
+  document.getElementById('breakfastBox').innerHTML=
+    `<div class="breakfast"><h3>早餐 · ${BREAKFASTS[chosenKey].label}${mode==='auto'?'（自动匹配）':''}</h3>`+
+    stats(bt,null,bt.kcal,false)+table(bItems)+'</div>';
+
+  let html='<h2>方案一 · 自己做（肉/水产 + 双主食 + 双蔬菜）</h2>';
+  html+=renderPlan('自己做','cook',buildCook(remB,remK),remB,remK,bt);
+  html+='<h2 style="margin-top:22px">方案二 · 外卖 / 堂食（按你表格里的分量）</h2>';
+  html+=renderPlan('外卖/堂食','takeout',buildTakeout(remB,remK),remB,remK,bt);
+  document.getElementById('result').innerHTML=html;
+}
+
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',generate));
+// 食堂常见菜参考表（无价格，不参与优化）
+function renderCanteen(){
+  let h='<thead><tr><th>菜</th><th class="num">分量</th><th class="num">kcal</th><th class="num">蛋白</th><th class="num">脂肪</th><th class="num">碳水</th><th class="num">纤维</th><th class="num">元</th></tr></thead><tbody>';
+  for(const f of CANTEEN){
+    h+=`<tr><td>${f.n}</td><td class="num">${f.g}g</td><td class="num">${Math.round(f.kcal*f.g/100)}</td><td class="num">${(f.p*f.g/100).toFixed(1)}</td><td class="num">${(f.f*f.g/100).toFixed(1)}</td><td class="num">${(f.c*f.g/100).toFixed(1)}</td><td class="num">${(f.fib*f.g/100).toFixed(1)}</td><td class="num">—</td></tr>`;
+  }
+  document.getElementById('canteenTable').innerHTML=h+'</tbody>';
+}
+renderCanteen();
+
+generate();
+</script>
+</body>
+</html>
