@@ -15,3 +15,4 @@
 | programming | 预留，待写 |
 | accounting | 预留，待写 |
 | statistics | 预留，待写 |
+| math | 预留，待写 |
