@@ -14,3 +14,7 @@ settings.local.json
 information/
 国内期货日交易数据*/
 data/raw/
+
+# AI 使用报告不入库（本人自行交付）
+docs/thinking/health/AI_USAGE_REPORT.md
+docs/thinking/health/AI_USAGE_REPORT.docx
