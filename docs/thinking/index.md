@@ -10,4 +10,4 @@
 
 | 门类 | 状态 |
 |---|---|
-| health | 已有：[关于健康](health/关于健康.md)（写到一半）、[agent 资料补充](health/principles.md) |
+| health | 已有：[关于健康](health/关于健康.md)、[agent 资料补充](health/principles.md)、[食物热量参照表](health/食物热量参照表.md)、[参考动作安排](health/参考动作安排.md) |

@@ -10,9 +10,11 @@
 
 | 门类 | 状态 |
 |---|---|
-| micro | 预留，待写 |
-| macro | 预留，待写 |
-| programming | 预留，待写 |
-| accounting | 预留，待写 |
-| statistics | 预留，待写 |
-| math | 预留，待写 |
+| math | 第 2 批 |
+| micro | 后续批次 |
+| macro | 后续批次 |
+| programming | 后续批次 |
+| accounting | 后续批次 |
+| statistics | 后续批次 |
+
+批次与更新节奏见[首页的排期](../index.md#growth)。

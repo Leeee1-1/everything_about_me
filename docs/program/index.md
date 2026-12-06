@@ -10,5 +10,7 @@
 
 | 门类 | 状态 |
 |---|---|
-| project1_card_questions | 预留，待写 |
-| a_little_game | 预留，待写 |
+| project1_card_questions | 第 2 批 |
+| a_little_game | 后续批次 |
+
+批次与更新节奏见[首页的排期](../index.md#growth)。
