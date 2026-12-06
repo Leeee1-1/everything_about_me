@@ -35,7 +35,7 @@ case "${1:-build}" in
     ;;
   check)
     "$PY" -m mkdocs build --site-dir "$TMP" --strict
-    echo "严格校验通过（产物在 $TMP）"
+    echo "严格校验通过（产物在 ${TMP}）"
     ;;
   *)
     echo "用法：$0 [build|serve|check]" >&2
