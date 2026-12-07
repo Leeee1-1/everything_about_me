@@ -11,8 +11,9 @@
 | 门类 | 状态 |
 |---|---|
 | math | 第 2 批 |
+| macro | 第 2 批 |
+| English | 第 2 批 |
 | micro | 后续批次 |
-| macro | 后续批次 |
 | programming | 后续批次 |
 | accounting | 后续批次 |
 | statistics | 后续批次 |

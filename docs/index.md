@@ -58,7 +58,7 @@
 | 批次 | 内容 |
 |---|---|
 | 第 1 批（已交） | 三个门类骨架、health 全篇、两个工具 |
-| 第 2 批 | `knowledge` 的 math 门类、`program` 的 project1_card_questions 门类 |
+| 第 2 批 | `knowledge` 的 math、macro、English 门类、`program` 的 project1_card_questions 门类 |
 | 之后 | 其余门类逐个填，顺序见各门类表 |
 
 AI 使用报告随协作轮次追加，不另起文件。
