@@ -10,8 +10,8 @@
 
 | 门类 | 状态 |
 |---|---|
+| macro | 已有：[preview · 科学与数据](macro/intermediate_macroeconomics_1.md)、[长期中的经济](macro/intermediate_macroeconomics_2.md) |
 | math | 第 2 批 |
-| macro | 第 2 批 |
 | English | 第 2 批 |
 | micro | 后续批次 |
 | programming | 后续批次 |

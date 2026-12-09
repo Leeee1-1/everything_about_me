@@ -5,6 +5,13 @@ docs_dir: docs
 site_dir: site
 copyright: Copyright &copy; 2026 Everything about me
 
+# 只进仓库、不上网站的页面。
+# 练习题含第三方题库内容，暂不公开；Ch4 笔记尚未完成。
+# 以后要上线，删掉对应行即可。
+exclude_docs: |
+  knowledge/macro/practice_*.md
+  knowledge/macro/intermedia_macroeconomics_3.md
+
 theme:
   name: material
   language: zh
@@ -40,6 +47,9 @@ nav:
   - knowledge:
       - 概览: knowledge/index.md
       - 卡点索引: knowledge/gaps.md
+      - 中级宏观经济学:
+          - preview · 科学与数据: knowledge/macro/intermediate_macroeconomics_1.md
+          - 长期中的经济: knowledge/macro/intermediate_macroeconomics_2.md
   - program:
       - 概览: program/index.md
       - 项目背后的判断: program/ideas.md
